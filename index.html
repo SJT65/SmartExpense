@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartExpense - Personal Finance Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>💰 SmartExpense</h1>
+
+      <!-- Summary Section -->
+      <section class="summary">
+        <div class="income">Income: ₹<span id="total-income">0</span></div>
+        <div class="expense">Expense: ₹<span id="total-expense">0</span></div>
+        <div class="balance">Balance: ₹<span id="balance">0</span></div>
+      </section>
+
+      <!-- Chart -->
+      <canvas id="expenseChart" width="400" height="200"></canvas>
+
+      <!-- Transaction Form -->
+      <form id="transaction-form">
+        <input type="number" id="amount" placeholder="Amount" required />
+        <select id="type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input type="date" id="date" required />
+        <textarea
+          id="details"
+          placeholder="Add income/expense details..."
+          required
+        ></textarea>
+
+        <button type="submit">Add Transaction</button>
+      </form>
+
+      <!-- Transaction History -->
+      <h2>Transaction History</h2>
+      <ul id="transaction-list"></ul>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
